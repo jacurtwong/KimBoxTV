@@ -1302,10 +1302,10 @@ class _EpisodeTileState extends State<_EpisodeTile> {
                   if (widget.highlighted) ...[
                     const Icon(
                       Icons.play_arrow_rounded,
-                      size: 16,
+                      size: 20,
                       color: KimTheme.cyan,
                     ),
-                    const SizedBox(width: 3),
+                    const SizedBox(width: 4),
                   ],
                   Flexible(
                     child: Text(
@@ -1313,7 +1313,7 @@ class _EpisodeTileState extends State<_EpisodeTile> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 17,
                         fontWeight: widget.highlighted
                             ? FontWeight.w700
                             : FontWeight.w500,
