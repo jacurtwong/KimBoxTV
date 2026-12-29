@@ -1598,17 +1598,17 @@ class _VideoCardState extends State<_VideoCard> {
                           left: 6,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 7, vertical: 2),
+                                horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
                               color: const Color(0xFF2F71E3),
-                              borderRadius: BorderRadius.circular(4),
+                              borderRadius: BorderRadius.circular(5),
                             ),
                             child: Text(
                               displayYear,
                               maxLines: 1,
                               style: const TextStyle(
                                 color: KimTheme.text,
-                                fontSize: 13,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 height: 1.2,
                               ),

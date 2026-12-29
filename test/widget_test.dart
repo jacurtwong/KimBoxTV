@@ -4325,7 +4325,7 @@ void main() {
         expect(find.text('0'), findsNothing);
 
         final yearText = tester.widget<Text>(find.text('2026'));
-        expect(yearText.style?.fontSize, 13);
+        expect(yearText.style?.fontSize, 16);
         expect(yearText.style?.color, KimTheme.text);
         final yearBox = tester.widget<Container>(
           find.ancestor(
