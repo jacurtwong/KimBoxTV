@@ -1214,11 +1214,11 @@ class _HomeViewState extends ConsumerState<HomeView>
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         ConstrainedBox(
-                          constraints: const BoxConstraints(minWidth: 42),
+                          constraints: const BoxConstraints(minWidth: 48),
                           child: Text(
                             g.name,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 16,
                               color: KimTheme.textMuted,
                             ),
                           ),
@@ -1415,7 +1415,7 @@ class _FilterChipState extends State<_FilterChip> {
           onTap: widget.onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 4),
             decoration: BoxDecoration(
               color: widget.active
                   ? KimTheme.accent
@@ -1433,7 +1433,7 @@ class _FilterChipState extends State<_FilterChip> {
             child: Text(
               widget.label,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: widget.active ? FontWeight.w600 : FontWeight.normal,
                 color: widget.active || _hovered
                     ? Colors.white
