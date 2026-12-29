@@ -600,7 +600,7 @@ class _HomeViewState extends ConsumerState<HomeView>
                                     st.listMode == ListMode.history ||
                                     (st.isDoubanActive &&
                                         st.listMode == ListMode.category))
-                                ? 82.0
+                                ? 84.0
                                 : 64.0;
                             final infoH = baseInfoH * textScale;
                             final ratio = cardW / (posterH + infoH);
@@ -1641,7 +1641,7 @@ class _VideoCardState extends State<_VideoCard> {
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(10),
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1651,9 +1651,9 @@ class _VideoCardState extends State<_VideoCard> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
-                          height: 1.4,
+                          height: 1.28,
                         ),
                       ),
                       if (v.doubanScore.isNotEmpty)
