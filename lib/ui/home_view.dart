@@ -1170,7 +1170,7 @@ class _HomeViewState extends ConsumerState<HomeView>
             ),
             child: SingleChildScrollView(
               child: Wrap(
-                spacing: 8,
+                spacing: 4,
                 runSpacing: 6,
                 children: [
                   _TabPill(
@@ -1356,7 +1356,7 @@ class _TabPillState extends State<_TabPill> {
           onTap: widget.onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: widget.active ? KimTheme.accent : Colors.transparent,
               borderRadius: BorderRadius.circular(20),
