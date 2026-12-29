@@ -1370,7 +1370,7 @@ class _TabPillState extends State<_TabPill> {
             child: Text(
               widget.label,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: widget.active ? FontWeight.w600 : FontWeight.normal,
                 color: widget.active || _hovered
                     ? Colors.white
