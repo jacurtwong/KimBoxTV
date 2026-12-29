@@ -16,6 +16,8 @@
     - 卡片底部信息区内边距由 `EdgeInsets.all(10)` 调整为 `EdgeInsets.fromLTRB(10, 8, 10, 8)`，搜索/收藏/历史/豆瓣带副标题模式的基础信息区高度由 `82px` 微调至 `84px`，确保双行大字号片名与副标题组合不发生任何纵向溢出；
     - 首页分类栏 `_TabPill` 标签字体由 `14px` 放大至 `16px`，同步收紧标签左右内边距（`10px`）与间距（`spacing: 4`、文字视觉间距 `24px`）并将分类栏 `maxHeight` 放宽至 `148px`，在 1080p 下可紧凑收束至 2 行且避免多行时末行截断；
     - 虫包（CSP）站源筛选项行标题与 `_FilterChip` 筛选标签字体同步由 `12px` 放大至 `16px`。
+  - **放大影片详情/选集弹窗左侧导演、主演与剧情简介字体（`lib/ui/widgets/vod_detail_dialog.dart`）**：
+    - `_CreditRow`（导演/主演）由 `12px`、`剧情简介` 标题与正文由 `13px` 统一放大至 `16px`。
   - **放大播放页四角原生 OSD 字号并简化解码状态显示（`lib/core/mpv_player_service.dart`、`lib/ui/player_view.dart`）**：
     - `buildNativeOsdAss` 左上片名/线路/分辨率信息基准字号由 `\fs14` 调整为 `\fs17`，右上时钟、左下进度、右下网速缓冲三处单行状态基准字号由 `\fs14` 调整为 `\fs20`（1280×720 逻辑画布等比缩放）；
     - 左上角第三行原有技术参数 `原生直出 (vo=gpu / D3D11) · d3d11va` 简化为直观易懂的 `硬解GPU` / `软解CPU`（根据 `hwdec-current` 自动判定）。

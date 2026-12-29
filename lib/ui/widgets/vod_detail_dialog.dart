@@ -638,7 +638,7 @@ class _VodDetailCardState extends ConsumerState<VodDetailCard> {
                     const Text(
                       '剧情简介',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.white,
                       ),
@@ -653,9 +653,9 @@ class _VodDetailCardState extends ConsumerState<VodDetailCard> {
                                   ? displayDetail.content.trim()
                                   : '暂无详细简介。'),
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 16,
                             color: KimTheme.textMuted,
-                            height: 1.65,
+                            height: 1.55,
                           ),
                         ),
                       ),
@@ -1119,7 +1119,11 @@ class _CreditRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: KimTheme.textMuted),
+          style: const TextStyle(
+            fontSize: 16,
+            color: KimTheme.textMuted,
+            height: 1.4,
+          ),
         ),
         const SizedBox(width: 8),
         Expanded(
@@ -1127,7 +1131,11 @@ class _CreditRow extends StatelessWidget {
             value,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 12, color: KimTheme.text),
+            style: const TextStyle(
+              fontSize: 16,
+              color: KimTheme.text,
+              height: 1.4,
+            ),
           ),
         ),
       ],
