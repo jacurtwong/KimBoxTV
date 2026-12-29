@@ -794,7 +794,10 @@ void main() {
       expect(osd.contains(r'{\an9'), true);
       expect(osd.contains(r'{\an1'), true);
       expect(osd.contains(r'{\an3'), true);
-      expect(osd.contains(r'\fs17'), true);
+      expect(osd.contains(r'\pos(18,12)\fnMicrosoft YaHei UI\fs17'), true);
+      expect(osd.contains(r'\pos(1262,12)\fnMicrosoft YaHei UI\fs20'), true);
+      expect(osd.contains(r'\pos(18,700)\fnMicrosoft YaHei UI\fs20'), true);
+      expect(osd.contains(r'\pos(1262,700)\fnMicrosoft YaHei UI\fs20'), true);
       expect(MpvPlayerService.buildNativeToastAss('已跳过片头').contains(r'{\an5'), true);
       expect(MpvPlayerService.buildNativeToastAss('   '), '');
     });

@@ -276,17 +276,19 @@ class MpvPlayerService {
     required String bottomLeft,
     required String bottomRight,
   }) {
-    const baseTag =
+    const topLeftTag =
         r'\fnMicrosoft YaHei UI\fs17\b0\bord1\shad0\1c&HFFFFFF&\3c&H000000&';
+    const cornerTag =
+        r'\fnMicrosoft YaHei UI\fs20\b0\bord1\shad0\1c&HFFFFFF&\3c&H000000&';
     final lines = <String>[
       if (topLeft.isNotEmpty)
-        '{\\an7\\pos(18,12)$baseTag}${escapeAssText(topLeft)}',
+        '{\\an7\\pos(18,12)$topLeftTag}${escapeAssText(topLeft)}',
       if (topRight.isNotEmpty)
-        '{\\an9\\pos(1262,12)$baseTag}${escapeAssText(topRight)}',
+        '{\\an9\\pos(1262,12)$cornerTag}${escapeAssText(topRight)}',
       if (bottomLeft.isNotEmpty)
-        '{\\an1\\pos(18,700)$baseTag}${escapeAssText(bottomLeft)}',
+        '{\\an1\\pos(18,700)$cornerTag}${escapeAssText(bottomLeft)}',
       if (bottomRight.isNotEmpty)
-        '{\\an3\\pos(1262,700)$baseTag}${escapeAssText(bottomRight)}',
+        '{\\an3\\pos(1262,700)$cornerTag}${escapeAssText(bottomRight)}',
     ];
     return lines.join('\n');
   }
