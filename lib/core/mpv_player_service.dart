@@ -277,7 +277,7 @@ class MpvPlayerService {
     required String bottomRight,
   }) {
     const baseTag =
-        r'\fnMicrosoft YaHei UI\fs14\b0\bord1\shad0\1c&HFFFFFF&\3c&H000000&';
+        r'\fnMicrosoft YaHei UI\fs17\b0\bord1\shad0\1c&HFFFFFF&\3c&H000000&';
     final lines = <String>[
       if (topLeft.isNotEmpty)
         '{\\an7\\pos(18,12)$baseTag}${escapeAssText(topLeft)}',
