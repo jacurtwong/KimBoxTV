@@ -1162,7 +1162,7 @@ class _HomeViewState extends ConsumerState<HomeView>
           // 分类标签栏（最多 3 行，超出内部滚动）
           Container(
             width: double.infinity,
-            constraints: const BoxConstraints(maxHeight: 128),
+            constraints: const BoxConstraints(maxHeight: 148),
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
             decoration: const BoxDecoration(
               color: KimTheme.cardBg,
@@ -1170,8 +1170,8 @@ class _HomeViewState extends ConsumerState<HomeView>
             ),
             child: SingleChildScrollView(
               child: Wrap(
-                spacing: 10,
-                runSpacing: 8,
+                spacing: 8,
+                runSpacing: 6,
                 children: [
                   _TabPill(
                     label: '⭐ 收藏',
@@ -1356,7 +1356,7 @@ class _TabPillState extends State<_TabPill> {
           onTap: widget.onTap,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
               color: widget.active ? KimTheme.accent : Colors.transparent,
               borderRadius: BorderRadius.circular(20),
