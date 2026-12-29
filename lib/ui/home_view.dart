@@ -1643,13 +1643,17 @@ class _VideoCardState extends State<_VideoCard> {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: (v.doubanScore.isNotEmpty ||
+                            (v.siteName != null && v.siteName!.isNotEmpty))
+                        ? MainAxisAlignment.spaceBetween
+                        : MainAxisAlignment.center,
                     children: [
                       Text(
                         v.vodName.isNotEmpty ? v.vodName : '未知影片',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
@@ -1693,6 +1697,7 @@ class _VideoCardState extends State<_VideoCard> {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 11,
                             color: KimTheme.textMuted,
