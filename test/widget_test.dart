@@ -798,6 +798,34 @@ void main() {
       expect(osd.contains(r'\pos(1262,12)\fnMicrosoft YaHei UI\fs20'), true);
       expect(osd.contains(r'\pos(18,700)\fnMicrosoft YaHei UI\fs20'), true);
       expect(osd.contains(r'\pos(1262,700)\fnMicrosoft YaHei UI\fs20'), true);
+      expect(
+        PlayerView.formatDecodeModeLabel(
+          const MpvMetaSnapshot(hwdecCurrent: 'd3d11va'),
+          hasVideoSize: true,
+        ),
+        '硬解GPU',
+      );
+      expect(
+        PlayerView.formatDecodeModeLabel(
+          const MpvMetaSnapshot(hwdecCurrent: 'no'),
+          hasVideoSize: true,
+        ),
+        '软解CPU',
+      );
+      expect(
+        PlayerView.formatDecodeModeLabel(
+          const MpvMetaSnapshot(hwdecCurrent: ''),
+          hasVideoSize: true,
+        ),
+        '软解CPU',
+      );
+      expect(
+        PlayerView.formatDecodeModeLabel(
+          const MpvMetaSnapshot(hwdecCurrent: ''),
+          hasVideoSize: false,
+        ),
+        '',
+      );
       expect(MpvPlayerService.buildNativeToastAss('已跳过片头').contains(r'{\an5'), true);
       expect(MpvPlayerService.buildNativeToastAss('   '), '');
     });

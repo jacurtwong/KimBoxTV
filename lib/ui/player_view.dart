@@ -44,6 +44,21 @@ class PlayerView extends ConsumerStatefulWidget {
     return displayTitle.isEmpty ? 'KimBoxTV' : displayTitle;
   }
 
+  /// 将 libmpv 解码状态格式化为直观的「硬解GPU」或「软解CPU」标签。
+  static String formatDecodeModeLabel(
+    MpvMetaSnapshot meta, {
+    bool hasVideoSize = false,
+  }) {
+    final hw = meta.hwdecCurrent.trim().toLowerCase();
+    if (hw.isNotEmpty && hw != 'no') {
+      return '硬解GPU';
+    }
+    if (hw == 'no' || hasVideoSize) {
+      return '软解CPU';
+    }
+    return '';
+  }
+
   @visibleForTesting
   static Widget buildOsdLayer({
     required String topLeft,
@@ -955,17 +970,15 @@ class _PlayerViewState extends ConsumerState<PlayerView> {
             : '');
     final metaLine =
         [siteLabel, lineLabel].where((s) => s.isNotEmpty).join(' · ');
-    final meta = st.mpvMeta;
-    final srcRes = (st.mpv.width > 0 && st.mpv.height > 0)
-        ? '${st.mpv.width} × ${st.mpv.height}'
-        : '分辨率未知';
-    final renderTag = meta.renderBackend != 'unknown'
-        ? ' · ${meta.renderBackendLabel}'
-        : '';
-    final hwTag = (meta.hwdecCurrent.isNotEmpty && meta.hwdecCurrent != 'no')
-        ? ' · ${meta.hwdecCurrent}'
-        : '';
-    final resLine = '$srcRes$renderTag$hwTag';
+    final hasVideoSize = st.mpv.width > 0 && st.mpv.height > 0;
+    final srcRes =
+        hasVideoSize ? '${st.mpv.width} × ${st.mpv.height}' : '分辨率未知';
+    final decodeLabel = PlayerView.formatDecodeModeLabel(
+      st.mpvMeta,
+      hasVideoSize: hasVideoSize,
+    );
+    final resLine =
+        decodeLabel.isNotEmpty ? '$srcRes · $decodeLabel' : srcRes;
     final tlText =
         '$displayTitle\n${metaLine.isNotEmpty ? '$metaLine\n' : ''}$resLine';
 
